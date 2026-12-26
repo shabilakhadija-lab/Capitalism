@@ -1,8 +1,6 @@
 name: Rilis APK
+# Rilis dijalankan manual: tab Actions > Rilis APK > Run workflow
 on:
-  push:
-    branches: [main]
-    paths: ['android/**', 'js/**', 'css/**', 'assets/**', 'index.html', '.github/workflows/apk.yml']
   workflow_dispatch:
 permissions:
   contents: write
