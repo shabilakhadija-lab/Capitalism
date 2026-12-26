@@ -257,7 +257,7 @@ function modal(html, then) { $('#mBox').innerHTML = html; $('#modal').classList.
 function closeModal() { $('#modal').classList.remove('on'); const f = afterModal; afterModal = null; if (f) f(); }
 act.close = () => { Snd.sfx.klik(); closeModal(); };
 
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); $('#app').classList.toggle('ingame', id === 'game'); }
 const bar = (l, v, col) => `<div class="bar"><span>${l}</span><i><b style="width:${v}%;background:${col}"></b></i><em>${Math.round(v)}</em></div>`;
 const btn = (a, v, label, cls = '', dis = false, v2 = '') => `<button class="btn ${cls}" data-a="${a}" data-v="${v}" data-w="${v2}" ${dis ? 'disabled' : ''}>${label}</button>`;
 const card = (img, title, desc, right, cls = '') => `<div class="card ${cls}"><img src="${A(img)}"><div class="c">${title}<div class="d">${desc}</div></div>${right}</div>`;
@@ -392,3 +392,6 @@ $('#mute').onclick = () => { $('#mute').textContent = Snd.toggle() ? 'SUARA: OFF
 document.querySelectorAll('img[data-a]').forEach(i => i.src = A(i.dataset.a));
 $('.t-bg').style.backgroundImage = `url("${SC('k_reformasi')}")`;
 if (store.get()) $('#btnCont').hidden = false;
+
+function fit() { document.documentElement.style.setProperty('--s', Math.min(innerWidth / 960, innerHeight / 540)); }
+addEventListener('resize', fit); fit();

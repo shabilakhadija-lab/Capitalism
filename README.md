@@ -6,6 +6,7 @@ Semua tokoh dan perusahaan adalah fiksi.
 
 ## Cara main
 
+- **Android:** unduh `.apk` dari halaman Releases (dirakit otomatis oleh GitHub Actions). Tampilan lanskap 16:9.
 - **Paling mudah:** buka `dist/pejabat2030.html` di browser (satu file, bisa offline).
 - **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
@@ -23,6 +24,7 @@ Satu giliran = satu triwulan (20 triwulan), 3 agenda per giliran.
 
 - `index.html`, `css/`, `js/` – game (`js/data.js` berisi angka, kejadian, dan harga)
 - `assets/` – sprite, adegan, font pixel
+- `android/` – pembungkus Android dan skrip perakit APK
 - `tools/build.py` – membuat ulang file tunggal di `dist/`
 
 Musik dan efek suara disintesis langsung oleh browser.

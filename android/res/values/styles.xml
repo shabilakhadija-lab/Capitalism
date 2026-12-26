@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Pejabat 2030</string>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

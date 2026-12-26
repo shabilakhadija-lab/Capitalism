@@ -67,5 +67,7 @@ const Snd = (() => {
     ketik: () => noise(.025, .1, 3500),
   };
   function toggle() { muted = !muted; if (master) master.gain.value = muted ? 0 : .6; return muted; }
+  // senyapkan saat aplikasi di latar belakang
+  document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
   return { init, news, play, stop, sfx, toggle };
 })();
