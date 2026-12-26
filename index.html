@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Pejabat 2030</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <button id="mute" aria-label="Suara">SUARA: ON</button>
+
+  <section id="title" class="screen on">
+    <div class="t-bg"></div>
+    <div class="t-box">
+      <img data-a="garuda" class="t-logo" alt="">
+      <h1>PEJABAT<br>2030</h1>
+      <p class="t-sub">Simulasi satir: cuan sebanyaknya,<br>jangan sampai ketahuan.</p>
+      <button class="btn big gold" id="btnStart">▶ MULAI BARU</button>
+      <button class="btn big" id="btnCont" hidden>LANJUTKAN</button>
+      <p class="t-note">Game fiksi. Semua tokoh &amp; perusahaan rekaan.<br>Nyalakan suara.</p>
+    </div>
+  </section>
+
+  <section id="intro" class="screen">
+    <div id="iStage"><img id="iImg" alt=""></div>
+    <div class="grain"></div><div class="scan"></div>
+    <div id="iTicker"><b>BREAKING NEWS</b><span id="iTick"></span></div>
+    <div id="iCap"></div>
+    <div id="iBig"></div>
+    <button id="iSkip" class="btn">LEWATI →</button>
+  </section>
+
+  <section id="setup" class="screen">
+    <h2>SIAPA KAMU?</h2>
+    <div id="chars"></div>
+    <label>NAMA PEJABAT<input id="nama" maxlength="14" placeholder="Pak Budi"></label>
+    <button class="btn big gold" id="btnLantik">SUMPAH JABATAN ▶</button>
+  </section>
+
+  <section id="game" class="screen">
+    <header id="hud"></header>
+    <main id="view"></main>
+    <footer>
+      <nav id="tabs"></nav>
+      <button class="btn gold" id="btnNext">AKHIRI TRIWULAN ▶</button>
+    </footer>
+  </section>
+
+  <section id="end" class="screen"></section>
+  <div id="modal"><div class="m-box" id="mBox"></div></div>
+  <div id="toast"></div>
+  <div id="fx"></div>
+</div>
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
