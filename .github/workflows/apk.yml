@@ -33,8 +33,8 @@ jobs:
         run: |
           V=$(cat android/VERSION)
           if gh release view "v$V" > /dev/null 2>&1; then
-            gh release upload "v$V" build/*.apk --clobber
+            gh release upload "v$V" build/Pejabat2030-*.apk --clobber
           else
-            gh release create "v$V" build/*.apk --target "$GITHUB_SHA" --title "Pejabat 2030 v$V" \
+            gh release create "v$V" build/Pejabat2030-*.apk --target "$GITHUB_SHA" --title "Pejabat 2030 v$V" \
               --notes "APK Android, tampilan lanskap 16:9 untuk tablet dan HP (Android 7 ke atas). Unduh file .apk, buka, lalu izinkan pemasangan dari sumber ini."
           fi
