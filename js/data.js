@@ -11,10 +11,7 @@ const CHARS = [
 ];
 
 const JABATAN = [
-  { n: 'CAMAT', gaji: .2, mult: .6, gedung: 'g_pendopo' },
-  { n: 'BUPATI', gaji: .5, mult: 1.2, gedung: 'gedung_sate', syarat: 50, biaya: 8 },
-  { n: 'GUBERNUR', gaji: 1.2, mult: 2.4, gedung: 'g_istana', syarat: 55, biaya: 30 },
-  { n: 'MENTERI', gaji: 2.5, mult: 4, gedung: 'g_dpr', syarat: 60, biaya: 80 },
+  { n: 'PRESIDEN', gaji: 1.5, mult: 3, gedung: 'g_istana' },
 ];
 
 // money: [min,max] dikali pengali jabatan -> uang gelap
@@ -25,7 +22,7 @@ const KANTOR = [
   { id: 'lawyer', g: 'aman', n: 'Sewa Pengacara', img: 'palu', d: 'Endusan KPK -16. Bayar mahal', cost: 3, fx: { heat: -16 }, t: 'Pengacara top siap pasang badan.' },
   { id: 'shred', g: 'aman', n: 'Hancurkan Berkas', img: 'shredder', d: 'KPK -10. Awas, bisa bocor!', fx: { heat: -10 }, leak: .15, t: 'Berkas jadi mi kertas.' },
   { id: 'gratif', g: 'kotor', n: 'Terima "Hadiah"', img: 'jam', d: 'Uang gelap kecil. KPK +5', money: [2, 5], fx: { heat: 5, sorot: 2 }, t: 'Pengusaha "titip salam" lewat kotak jam.' },
-  { id: 'izin', g: 'kotor', n: 'Jual Beli Izin', img: 'stempel', d: 'Uang gelap sedang. KPK +8, ekonomi -3', money: [5, 9], fx: { heat: 8, citra: -3, eko: -3, sorot: 3 }, t: 'Stempel cair setelah amplop cair.' },
+  { id: 'izin', g: 'kotor', n: 'Jual Beli Jabatan', img: 'stempel', d: 'Uang gelap sedang. KPK +8, ekonomi -3', money: [5, 9], fx: { heat: 8, citra: -3, eko: -3, sorot: 3 }, t: 'Kursi komisaris laku keras.' },
   { id: 'markup', g: 'kotor', n: 'Proyek Mark-Up', img: 'kardus', d: 'Uang gelap BESAR. KPK +13, ekonomi -7', money: [10, 17], fx: { heat: 13, citra: -4, eko: -7, sorot: 6 }, t: 'Aspal setipis kulit lumpia, tagihan setebal kamus.' },
 ];
 
@@ -50,6 +47,8 @@ const ASET = [
   { id: 'sport', n: 'Mobil Sport', cost: 13, joy: 18 }, { id: 'limo', n: 'Limusin Klasik', cost: 19, joy: 18 },
   { id: 'rumah_modern', n: 'Rumah Modern', cost: 24, joy: 22 }, { id: 'rumah_villa', n: 'Villa Tropis', cost: 40, joy: 26 },
   { id: 'rumah_istana', n: 'Istana Pribadi', cost: 90, joy: 40 },
+  { id: 'pt_gedung', n: 'Menara Keluarga', cost: 180, joy: 45 }, { id: 'pesawat', n: 'Jet Pribadi', cost: 350, joy: 55 },
+  { id: 'offshore', n: 'Pulau Pribadi', cost: 800, joy: 80 },
 ];
 const SIMPAN = [
   { id: 'brankas', n: 'Brankas Baja', cost: 3, d: 'Muat uang gelap +30 M tanpa bikin curiga' },

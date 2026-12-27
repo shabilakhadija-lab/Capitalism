@@ -1,7 +1,7 @@
 /* Mode cerita: tokoh, hubungan, adegan bercabang, konsekuensi tertunda, epilog. */
 const NAMA_REKAN = { p_senior: 'Pak Wiryo', p_ramah: 'Pak Tono', p_ibu: 'Bu Ratna', p_jenderal: 'Pak Bram', p_orator: 'Mas Dimas' };
 const PERAN = { mentor: ['p_senior', 'p_ramah'], bendahara: ['p_ibu', 'p_ramah', 'p_orator'], rival: ['p_jenderal', 'p_orator', 'p_ramah'], dewan: ['p_ramah', 'p_orator', 'p_senior', 'p_jenderal', 'p_ibu'] };
-const JUDUL = { mentor: 'Sekretaris Daerah', bendahara: 'Bendahara', rival: 'Rival politik', dewan: 'Ketua Dewan', sp: 'Pasangan', putri: 'Anak sulung', putra: 'Anak bungsu', ibu: 'Ibunda', warti: 'Pedagang pasar', darto: 'Petani', raka: 'Mahasiswa', nadia: 'Wartawan' };
+const JUDUL = { mentor: 'Mensesneg', bendahara: 'Menteri Keuangan', rival: 'Ketum oposisi', dewan: 'Ketua DPR', sp: 'Pasangan', putri: 'Anak sulung', putra: 'Anak bungsu', ibu: 'Ibunda', warti: 'Pedagang pasar', darto: 'Petani', raka: 'Mahasiswa', nadia: 'Wartawan' };
 
 function rekan() {
   const sisa = CHARS.map(c => c.id).filter(id => id !== S.c), out = {};
@@ -34,11 +34,11 @@ const C = (t, o = {}) => ({ t, ...o });
 const SCENES = {
 /* ---------- BABAK 1: KURSI BARU ---------- */
 prolog: { judul: 'BABAK 1 • KURSI BARU', bg: 'bg_kantor', lines: [
-  ['n', 'Januari 2030. Hari pertamamu. Ruangan masih bau cat, kursinya masih terbungkus plastik.'],
-  ['mentor', 'Selamat datang, {p} {nama}. Saya sudah mendampingi tujuh atasan di kursi itu.'],
+  ['n', 'Januari 2030. Hari pertamamu di Istana. Ruangan masih bau cat, kursinya masih terbungkus plastik.'],
+  ['mentor', 'Selamat datang, {p} Presiden. Saya Mensesneg. Sebelum ini saya sudah melayani tujuh atasan.'],
   ['mentor', 'Tiga pensiun dengan tenang. Empat... pensiun di Sukamiskin.'],
-  ['bendahara', 'Saya pegang kas daerah, {p}. Buku saya rapi. Tinggal {p} mau rapinya yang mana.'],
-  ['sp', '(telepon) Gimana kantornya? Ingat ya, anak-anak mau sekolah di tempat bagus. Jangan pulang cuma bawa gaji.']],
+  ['bendahara', 'Saya pegang kas negara, {p}. Buku saya rapi. Tinggal {p} mau rapinya yang mana.'],
+  ['sp', '(telepon) Gimana Istananya? Ingat ya, anak-anak mau sekolah di tempat bagus. Jangan pulang cuma bawa gaji.']],
   c: [C('"Ajari saya cara mainnya, {mentor}."', { rel: { mentor: 12, bendahara: 5 }, set: 'murid', r: [['mentor', 'Pelajaran pertama: jangan pernah serakah di depan kamera.']] }),
     C('"Saya mau kerja yang benar."', { fx: { citra: 5 }, rel: { bendahara: 8, mentor: -6, sp: -5 }, set: 'janji', r: [['mentor', 'Semua bilang begitu di hari pertama, {p}. Kita lihat di hari ke-seratus.']] }),
     C('"Yang penting semua kebagian."', { g: 2, fx: { heat: 3 }, rel: { mentor: 5, bendahara: -4 }, r: [['bendahara', 'Baik. Amplop selamat datang sudah ada di laci, {p}.']] })] },
@@ -60,7 +60,7 @@ sp_gaya: { bg: 'bg_rumah', lines: [
     C('Jelaskan jujur: uang kita cuma dari gaji', { fx: { kel: -3, heat: -3 }, rel: { sp: 4, ibu: 8 }, set: 'terbuka', r: [['sp', '...Ya sudah. Setidaknya aku bisa tidur nyenyak.']] })] },
 
 darto1: { bg: 'bg_kantor', lines: [
-  ['n', 'Seorang petani menunggu sejak pagi di depan ruanganmu.'],
+  ['n', 'Seorang petani menunggu sejak pagi di gerbang Istana.'],
   ['darto', 'Maaf, {p}. Ada alat berat di sawah kami. Katanya sudah ada izin tambang.'],
   ['darto', 'Sawah itu warisan kakek saya. Kalau bukit di atasnya dikeruk, air kami habis.'],
   ['rival', '(berbisik) Investornya teman saya, {p}. Tanda tangan saja. Bagiannya besar.']],
@@ -102,7 +102,7 @@ nadia1: { bg: 'bg_malam', lines: [
     C('"Hati-hati, Mbak. Jalanan malam sepi."', { fx: { sorot: 6, citra: -4 }, rel: { nadia: -30 }, set: 'ancam', q: ['ancaman_balik', 2], r: [['nadia', 'Terima kasih. Kalimat itu juga sudah terekam.']] })] },
 
 palu: { bg: 'ruang_rapat', lines: [
-  ['dewan', '{p} {nama}, anggaran tahun depan sudah di meja. Tapi palunya berat sekali, ya.'],
+  ['dewan', '{p} Presiden, anggaran tahun depan sudah di meja. Tapi palu DPR berat sekali, ya.'],
   ['dewan', 'Teman-teman fraksi bilang, palu baru bisa diangkat kalau ada "vitamin".']],
   c: [C('Siapkan vitamin untuk semua fraksi', { fx: { bersih: -7, heat: 7, eko: -3 }, rel: { dewan: 30 }, set: 'vitamin', r: [['dewan', 'Sidang dibuka, sidang ditutup, anggaran sah. Tujuh menit!']] }),
     C('Tolak, dan bawa ke publik', { fx: { citra: 12, sorot: 5, eko: -4 }, rel: { dewan: -35, raka: 12, nadia: 10 }, set: 'lawan_dewan', q: ['dewan_balas', 3], r: [['dewan', '{p} baru saja mencari musuh berjumlah lima puluh orang.']] }),
@@ -177,7 +177,7 @@ khianat: { bg: 'bg_kantor', lines: [['n', 'Semua orang punya harga, atau punya a
   c: [C('Hadapi', { calc: 'khianat', r: [] })] },
 
 malam_akhir: { bg: 'bg_rumah', lines: [
-  ['n', 'Malam terakhir sebelum masa jabatan usai. Seluruh keluarga berkumpul.'],
+  ['n', 'Malam menjelang akhir periode. Seluruh keluarga berkumpul.'],
   ['sp', 'Aku sudah cek. Ada penerbangan jam empat pagi. Koper sudah siap.'],
   ['putri', 'Kalau kita pergi, aku nggak akan bisa pulang lagi, kan?'],
   ['ibu', 'Ibu tidak ikut. Ibu mau dikubur di tanah sendiri.']],
@@ -186,8 +186,8 @@ malam_akhir: { bg: 'bg_rumah', lines: [
     C('Datangi KPK dan akui semuanya', { set: 'mengaku', end: 'jujur', r: [['me', 'Besok pagi saya ke sana. Dengan buku yang satunya.'], ['ibu', 'Nah. Itu anak Ibu.']] })] },
 
 pamit: { bg: 'bg_kantor', lines: [
-  ['n', 'Hari terakhir. Kursi itu akan segera dibungkus plastik lagi untuk orang berikutnya.'],
-  ['dewan', 'Lima tahun, {p}. Ada pesan untuk penerus?']],
+  ['n', 'Hari terakhir periode pertama. Entah siapa yang akan menduduki kursi itu besok.'],
+  ['dewan', 'Lima tahun, {p}. Ada pesan untuk sejarah?']],
   c: [C('"Jangan sampai krisis itu terulang."', { fx: { citra: 5, eko: 4 }, r: [['n', 'Kalimat yang bagus. Kamu sendiri yang tahu seberapa kamu menepatinya.']] }),
     C('"Brankasnya sudah saya kosongkan."', { fx: { sorot: 3 }, r: [['dewan', 'Hahaha! ...{p} serius, ya?']] })] },
 
@@ -214,7 +214,7 @@ raka_viral: { bg: 'bg_malam', lines: [['n', 'Video mikrofon dimatikan itu meleda
 ancaman_balik: { bg: 'bg_malam', lines: [['nadia', 'Rekaman ancaman itu sudah di tangan dewan pers, {p}. Mau dengar ulang?']],
   c: [C('Minta maaf dan tarik ucapan', { fx: { sorot: 8, citra: -3 }, rel: { nadia: 10 }, r: [['nadia', 'Saya catat permintaan maafnya. Di paragraf dua.']] }),
     C('Sebut rekaman itu buatan AI', { fx: { sorot: 16, heat: 7 }, rel: { nadia: -15 }, r: [['n', 'Ahli forensik menyatakan rekamannya asli. Disiarkan langsung.']] })] },
-dewan_balas: { bg: 'ruang_rapat', lines: [['dewan', 'Kami bentuk Panitia Khusus untuk memeriksa {p}. Sekadar silaturahmi.']],
+dewan_balas: { bg: 'ruang_rapat', lines: [['dewan', 'Kami gulirkan Hak Angket untuk memeriksa {p}. Sekadar silaturahmi.']],
   c: [C('Buka semua data di sidang terbuka', { fx: { citra: 8, heat: 6 }, rel: { dewan: -5, nadia: 8 }, r: [['n', 'Separuh anggota pansus mendadak sakit saat datanya dibacakan.']] }),
     C('Berdamai lewat makan malam tertutup', { fx: { bersih: -6, heat: 5 }, rel: { dewan: 30 }, r: [['dewan', 'Pansus dibubarkan. Rendangnya enak sekali.']] })] },
 putri_pergi: { bg: 'bg_rumah', lines: [['sp', 'Kayla tidak pulang tiga hari. Dia menginap di sekretariat mahasiswa.'], ['putri', '(pesan) Aku ikut Raka. Aku mau ada di sisi yang benar.']],
@@ -289,9 +289,9 @@ const Story = (() => {
       toast(`${tokoh(who).n}: ${v > 0 ? 'hubungan membaik' : 'kecewa padamu'}`);
     }
     if (c.set) S.flags[c.set] = true;
-    if (c.q) S.queue.push({ id: c.q[0], t: Math.min(TURNS, S.turn + c.q[1]) });
+    if (c.q) S.queue.push({ id: c.q[0], t: S.turn + c.q[1] });
     if (c.calc) extra = CALC[c.calc]();
-    S.jurnal.unshift({ q: S.turn, t: isi(c.t) }); S.jurnal.length = Math.min(30, S.jurnal.length);
+    S.jurnal.unshift({ q: S.turn, id, t: isi(c.t) }); S.jurnal.length = Math.min(30, S.jurnal.length);
     S.pending.shift(); save(); render();
     scene.ending = c.end || null; after = true; lines = [...(c.r || []), ...extra]; i = 0;
     if (lines.length) show(); else close();
@@ -319,7 +319,7 @@ const Story = (() => {
   function siapkan() {
     const due = S.queue.filter(x => x.t <= S.turn).map(x => x.id);
     S.queue = S.queue.filter(x => x.t > S.turn);
-    S.pending.push(...due, ...(JADWAL[S.turn] || []));
+    S.pending.push(...due, ...(JADWAL[S.turn] || []).filter(x => !S.jurnal.some(j => j.id === x)));
   }
   el('#story').addEventListener('click', e => {
     const b = e.target.closest('button[data-k]');

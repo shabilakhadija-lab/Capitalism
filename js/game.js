@@ -3,7 +3,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = v => Math.max(0, Math.min(100, v));
 const rp = v => (Math.round(v * 10) / 10).toLocaleString('id-ID') + ' M';
-const SAVE = 'pejabat2030';
+const SAVE = 'presiden2030';
 const store = {
   get() { try { return JSON.parse(localStorage.getItem(SAVE)); } catch (e) { return null; } },
   set(v) { try { v ? localStorage.setItem(SAVE, JSON.stringify(v)) : localStorage.removeItem(SAVE); } catch (e) {} },
@@ -12,13 +12,13 @@ let S = null, tab = 'kantor', kota = null, sel = 'p_ramah';
 
 function baru(charId, nama) {
   const c = CHARS.find(x => x.id === charId);
-  return { c: charId, nama: nama || c.def, turn: 1, ap: 3, jab: 0, bersih: 6, gelap: 0, emas: 0, heat: 0, sorot: 5,
+  return { ...negaraBaru(), c: charId, nama: nama || c.def, turn: 1, ap: 4, jab: 0, bersih: 6, gelap: 0, emas: 0, heat: 0, sorot: 5,
     citra: 45 + (c.citra || 0), kel: 65, eko: 70, foya: 0, legit: 6, aset: [], biz: {}, off: {}, brankas: 0,
     rel: {}, flags: {}, queue: [], pending: [], jurnal: [], posts: [], edu: 0, minta: null, log: [], atasNama: false, visited: {}, ended: false };
 }
 const ch = () => CHARS.find(x => x.id === S.c);
 const jab = () => JABATAN[S.jab];
-const limitGelap = () => 15 + S.brankas * 30;
+const limitGelap = () => 60 + S.brankas * 80;
 const pamer = () => S.aset.filter(a => !a.hid).reduce((t, a) => t + ASET.find(x => x.id === a.id).cost, 0);
 const wajar = () => 5 + S.legit * .9;
 const cuciCap = () => BISNIS.filter(b => b.k === 'cuci' && S.biz[b.id]).reduce((t, b) => t + b.cap, 0);
@@ -41,7 +41,7 @@ function rain(img, n = 10) {
 function apply(fx) {
   const c = ch();
   for (let [k, v] of Object.entries(fx)) {
-    if (k === 'heat' && v > 0) v *= c.heat || 1;
+    if (k === 'heat' && v > 0) v *= (c.heat || 1) * (S.uu.revkpk ? .65 : 1) * [1, .6, .25][S.uud.kpk] * (S.uu.rampas && S.gelap > 50 ? 1.3 : 1);
     if (k === 'sorot' && v > 0) v *= c.sorot || 1;
     if (['heat', 'sorot', 'citra', 'kel', 'eko'].includes(k)) S[k] = clamp(S[k] + v);
     if (k === 'bersih' || k === 'gelap') {
@@ -77,16 +77,6 @@ const act = {
     } else Snd.sfx.good();
     if (k.leak && Math.random() < k.leak) { apply({ sorot: 16, heat: 8 }); msg = 'Staf memotret sisa berkas. BOCOR!'; Snd.sfx.bad(); }
     log(msg, k.g === 'kotor' ? 'bad' : 'good'); toast(msg);
-  },
-  naik() {
-    const n = JABATAN[S.jab + 1];
-    if (!n) return;
-    if (S.citra < n.syarat) return toast(`Citra minimal ${n.syarat} untuk maju.`);
-    if (S.ap < 1) return ap();
-    if (!bayar(n.biaya)) return;
-    ap(); S.jab++; apply({ sorot: 8, citra: -10, kel: 10 }); Snd.sfx.good(); rain('lencana', 14);
-    log(`Terpilih jadi ${n.n}!`, 'good');
-    modal(`<h2>SELAMAT, ${n.n}!</h2><img src="${A(n.gedung)}"><p>Proyek makin besar. Sorotan juga.</p><button class="btn gold" data-a="close">SIAP</button>`);
   },
   biz(id) {
     const b = BISNIS.find(x => x.id === id);
@@ -131,9 +121,10 @@ const act = {
       ap(); S.foya += c; apply({ kel: 8 + c * 1.6, sorot: 3 }); toast(`Keluarga foya-foya di ${n}!`); rain('belanja', 8); Snd.sfx.uang();
       post(pick(WHO), ['pesawat', `OTW ${n}! Liburan sultan`], img);
     } else {
-      ap(); const saku = c * .4 * jab().mult; S.gelap += saku; S.foya += c * .3;
-      apply({ kel: 4, sorot: S.eko < 45 ? 14 : 6, citra: S.eko < 45 ? -8 : -2, heat: 3 });
-      toast(`Studi banding ke ${n}. Sisa uang SPPD +${rp(saku)}`); Snd.sfx.uang(); rain('dollar', 6);
+      ap(); const invest = c * 12; S.kas += invest; S.foya += c * .3;
+      apply({ eko: 3 + c * .4, citra: S.eko < 45 ? -3 : 2, kel: 3 }); viral('diplomasi', 3);
+      if (mode === 'komisi') { const fee = c * rnd(2, 3.5); S.gelap += fee; apply({ heat: 3 + c * .6, sorot: 4 }); toast(`Investasi ${T(invest)}, komisi pribadi +${rp(fee)}`); rain('dollar', 8); Snd.sfx.uang(); }
+      else { toast(`Kunjungan sukses: investasi ${T(invest)} masuk.`); Snd.sfx.good(); }
     }
     log(`Terbang ke ${n}.`);
   },
@@ -179,6 +170,7 @@ function endTurn() {
     rep.push(['f_istri', `${S.posts.length} postingan pamer VIRAL! Netizen menghitung hartamu.`]);
     S.posts = []; Snd.sfx.bad();
   }
+  const gugur = negaraTurn(rep);
   const gaji = jab().gaji; S.bersih += gaji; S.legit += gaji;
   let legal = 0, gelap = 0;
   for (const b of BISNIS) {
@@ -196,7 +188,7 @@ function endTurn() {
   const lebih = pamer() - wajar();
   if (lebih > 0) { apply({ sorot: Math.min(12, 2 + lebih / 6), heat: Math.min(7, lebih / 12) }); rep.push(['sertifikat', 'LHKPN janggal: hartamu jauh di atas penghasilan resmi.']); }
   // peluruhan alami
-  apply({ heat: -4, sorot: -5, kel: -(6 + S.jab), eko: 2, citra: S.citra > 45 ? -2 : 1 });
+  apply({ heat: -5, sorot: -6, kel: -6, eko: 1, citra: S.citra > 45 ? -2 : 1 });
   if (S.eko < 40) { apply({ sorot: 4, citra: -3 }); rep.push(['globe', 'Rupiah melemah. Rakyat mulai cari kambing hitam.']); }
   if (S.kel < 25) { apply({ sorot: 8, heat: 5 }); rep.push(['f_putri', 'Keluarga kesal dan curhat ke mana-mana!']); }
   if (S.edu > 0) S.edu--;
@@ -205,15 +197,16 @@ function endTurn() {
   if (S.heat >= 100) return ending('ott');
   if (S.sorot >= 100) return ending('viral');
   if (S.eko <= 0) return ending('krisis');
-  if (S.turn >= TURNS) return ending('menang');
+  if (gugur) return ending(gugur);
+  if (S.turn >= batas()) return pemilu();
 
-  S.turn++; S.ap = 3;
+  S.turn++; S.ap = 4;
   // unggahan medsos baru
   const base = (.1 + Math.min(.25, pamer() / 150)) * (S.edu > 0 ? .3 : 1);
-  WHO.forEach(w => { if (Math.random() < base) post(w, pick(POSTS[w.id])); });
-  if (S.turn % 3 === 0) { const m = MINTA.filter(x => x.c <= 6 + S.turn * 2 + S.jab * 10); S.minta = m.length ? { ...pick(m) } : null; }
+  WHO.forEach(w => { if (Math.random() < base) { post(w, pick(POSTS[w.id])); if (Math.random() < .3) viral('mewah', 2); } });
+  if (S.turn % 3 === 0) { const m = MINTA.filter(x => x.c <= 12 + S.turn * 3); S.minta = m.length ? { ...pick(m) } : null; }
   if (S.posts.length) rep.push(['idcard', `${S.posts.length} unggahan baru keluarga. Cek tab KELUARGA!`]);
-  Story.siapkan(); save(); render();
+  Story.siapkan(); trenBaru(); save(); render();
 
   const evt = S.citra < 30 && Math.random() < .6 ? DEMO : (S.heat > 65 && Math.random() < .35 ? PERIKSA : (Math.random() < .25 ? pick(EVENTS) : null));
   if (S.heat > 60) Snd.sfx.sirene();
@@ -262,7 +255,7 @@ const bar = (l, v, col) => `<div class="bar"><span>${l}</span><i><b style="width
 const btn = (a, v, label, cls = '', dis = false, v2 = '') => `<button class="btn ${cls}" data-a="${a}" data-v="${v}" data-w="${v2}" ${dis ? 'disabled' : ''}>${label}</button>`;
 const card = (img, title, desc, right, cls = '') => `<div class="card ${cls}"><img src="${A(img)}"><div class="c">${title}<div class="d">${desc}</div></div>${right}</div>`;
 
-const TABS = [['kantor', 'KANTOR', 'kursi'], ['bisnis', 'BISNIS', 'tas_kerja'], ['keluarga', 'KELUARGA', 'belanja'], ['aset', 'ASET', 'kunci'], ['peta', 'PETA', 'globe'], ['cerita', 'CERITA', 'berkas']];
+const TABS = [['kantor', 'ISTANA', 'kursi'], ['negara', 'NEGARA', 'g_istana'], ['senayan', 'DPR/MPR', 'g_dpr'], ['medsos', 'MEDSOS', 'mik'], ['bisnis', 'BISNIS', 'tas_kerja'], ['keluarga', 'KELUARGA', 'belanja'], ['aset', 'HARTA', 'kunci'], ['peta', 'DUNIA', 'globe'], ['cerita', 'CERITA', 'berkas']];
 const VIEW = {
   cerita() {
     const org = ['sp', 'putri', 'putra', 'ibu', 'mentor', 'bendahara', 'rival', 'dewan', 'warti', 'darto', 'raka', 'nadia'];
@@ -271,10 +264,10 @@ const VIEW = {
       `<h3>Catatan Keputusan</h3>` + (S.jurnal.map(j => `<div class="log">T${j.q}: ${esc(j.t)}</div>`).join('') || '<p class="hint">Ceritamu baru dimulai.</p>');
   },
   kantor() {
-    const n = JABATAN[S.jab + 1];
-    let h = `<img class="scene" src="${A(jab().gedung)}" style="object-fit:contain;background:#c4ccd4;height:110px">
-      <p class="hint">Agenda tersisa: ${'★'.repeat(S.ap) || '0'} (1 tindakan = 1 agenda)</p>`;
-    if (n) h += card(n.gedung, `Maju jadi ${n.n}`, `Butuh citra ${n.syarat} & ${rp(n.biaya)} ongkos politik`, btn('naik', '', 'MAJU', 'gold', S.citra < n.syarat));
+    let h = `<img class="scene" src="${SC('bg_kantor')}" style="height:130px">
+      <p class="hint">Agenda tersisa: ${'★'.repeat(S.ap) || '0'} (1 tindakan = 1 agenda) • Periode ${S.periode}, pemilu setelah triwulan ${batas()}</p>`;
+    if (S.makzul) h += `<p class="hint" style="color:#ff6b5e">DPR sedang memproses pemakzulanmu!</p>`;
+    if (S.trends.some(t => t.neg)) h += card('mik', `${S.trends.filter(t => t.neg).length} trending negatif`, 'Urus di tab MEDSOS sebelum membesar', '', 'dirty');
     for (const [g, t] of [['kotor', 'Jalur "Kreatif"'], ['bersih', 'Jalur Pencitraan'], ['aman', 'Amankan Jejak']]) {
       h += `<h3>${t}</h3>` + KANTOR.filter(k => k.g === g).map(k =>
         card(k.img, k.n, k.d + (k.cost ? ` (${rp(k.cost * (1 + S.jab))})` : ''), btn('kantor', k.id, 'GAS', g === 'kotor' ? 'red' : 'green', !S.ap), g === 'kotor' ? 'dirty' : '')).join('');
@@ -316,21 +309,22 @@ const VIEW = {
     let h = `<div class="map"><img src="${A('peta')}">${KOTA.map((k, i) => `<button class="pin ${kota === i ? 'sel' : ''}" style="left:${k.x}%;top:${k.y}%" data-a="kota" data-v="${i}" aria-label="${k.n}">${i + 1}</button>`).join('')}</div>`;
     if (kota != null) { const k = KOTA[kota]; h += card(k.img, k.n, k.d + (k.cost ? ` (${rp(k.cost * (1 + S.jab))})` : ''), btn('kunker', '', 'PERGI', 'green', !S.ap || S.visited[k.n] === S.turn)); }
     else h += `<p class="hint">Ketuk angka di peta untuk kunjungan kerja.</p>`;
-    h += `<h3>Luar Negeri</h3><p class="hint">LIBUR: foya-foya keluarga. DINAS: kantongi sisa SPPD.</p><div class="grid">` +
-      LUAR.map(([img, n, c], i) => `<div class="tile"><img src="${A(img)}"><span>${n}</span>${btn('luar', i, `LIBUR ${rp(c)}`, 'gold', !S.ap, 'libur')}${btn('luar', i, 'DINAS', '', !S.ap, 'dinas')}</div>`).join('') + '</div>';
+    h += `<h3>Luar Negeri</h3><p class="hint">DINAS: bawa pulang investasi (boleh sambil minta komisi). LIBUR: foya-foya keluarga.</p><div class="grid">` +
+      LUAR.map(([img, n, c], i) => `<div class="tile"><img src="${A(img)}"><span>${n}</span>${btn('luar', i, `LIBUR ${rp(c)}`, 'gold', !S.ap, 'libur')}${btn('luar', i, 'DINAS NEGARA', 'green', !S.ap, 'dinas')}${btn('luar', i, 'DINAS + KOMISI', 'red', !S.ap, 'komisi')}</div>`).join('') + '</div>';
     return h;
   },
 };
 
+const badge = id => id === 'keluarga' ? S.posts.length + (S.minta ? 1 : 0) : id === 'medsos' ? S.trends.filter(t => t.neg).length : 0;
 function render() {
   if (!S || S.ended) return;
   const y = 2030 + Math.floor((S.turn - 1) / 4);
-  $('#hud').innerHTML = `<div class="h-top"><img src="${A(S.c)}"><div>${esc(S.nama)}<small>${jab().n} • ${y} TW${(S.turn - 1) % 4 + 1} • ${S.turn}/${TURNS}</small></div></div>
-    <div class="money"><div><small>REKENING</small>${rp(S.bersih)}</div><div style="color:${S.gelap > limitGelap() ? '#ff6b5e' : ''}"><small>UANG GELAP</small>${rp(S.gelap)}</div><div style="color:#ffc93c"><small>FOYA-FOYA</small>${rp(S.foya)}</div></div>
+  $('#hud').innerHTML = `<div class="h-top"><img src="${A(S.c)}"><div>${esc(S.nama)}<small>PRESIDEN • ${y} TW${(S.turn - 1) % 4 + 1} • ${S.turn}/${batas()}</small></div></div>
+    <div class="money"><div><small>REKENING</small>${rp(S.bersih)}</div><div style="color:${S.gelap > limitGelap() ? '#ff6b5e' : ''}"><small>UANG GELAP</small>${rp(S.gelap)}</div><div style="color:#ffc93c"><small>FOYA-FOYA</small>${rp(S.foya)}</div><div style="color:#7fd0ff"><small>KAS NEGARA</small>${T(S.kas)}</div></div>
     <div class="bars">${bar('KPK', S.heat, '#e0392f')}${bar('SOROTAN', S.sorot, '#ef8b23')}${bar('CITRA', S.citra, '#3fae62')}${bar('KELUARGA', S.kel, '#d45fa8')}${bar('EKONOMI', S.eko, '#3a8fd8')}<div class="bar">AGENDA: ${'★'.repeat(S.ap) || 'HABIS'}</div></div>`;
-  $('#tabs').innerHTML = TABS.map(([id, n, img]) => `<button class="${tab === id ? 'on' : ''}" data-tab="${id}"><img src="${A(img)}">${n}${id === 'keluarga' && (S.posts.length || S.minta) ? `<i class="badge">${S.posts.length + (S.minta ? 1 : 0)}</i>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = TABS.map(([id, n, img]) => `<button class="${tab === id ? 'on' : ''}" data-tab="${id}"><img src="${A(img)}">${n}${badge(id) ? `<i class="badge">${badge(id)}</i>` : ''}</button>`).join('');
   const v = $('#view'), top = v.scrollTop;
-  v.innerHTML = VIEW[tab](); v.scrollTop = top;
+  v.innerHTML = (VIEW[tab] || VIEW_NEGARA[tab])(); v.scrollTop = top;
   $('#game').classList.toggle('danger', S.heat >= 70 || S.sorot >= 70);
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -340,7 +334,8 @@ function ending(kind) {
   S.ended = true; store.set(null); Story.reset(); window.lastEnd = kind; $('#modal').classList.remove('on'); afterModal = null;
   const harta = S.bersih + S.gelap + S.emas + S.aset.reduce((t, a) => t + ASET.find(x => x.id === a.id).cost, 0);
   const lost = kind === 'ott' || kind === 'viral';
-  const score = Math.round(kind === 'jujur' ? 1000 + S.citra * 10 : lost ? S.foya * 3 : (harta + S.foya * 2) * (kind === 'krisis' ? 2 : 10));
+  const tumbang = kind === 'makzul' || kind === 'kalah';
+  const score = Math.round(kind === 'jujur' ? 1000 + S.citra * 10 : lost ? S.foya * 3 : tumbang ? harta + S.foya * 3 : (harta + S.foya * 2) * (kind === 'krisis' ? 2 : 10));
   let h = '';
   if (lost) {
     Snd.stop(); Snd.sfx.sirene(); setTimeout(Snd.sfx.stempel, 1800);
@@ -351,15 +346,18 @@ function ending(kind) {
     <div class="seized">${[...S.aset.map(a => a.id), 'kardus', 'emas', 'borgol'].slice(0, 12).map(i => `<img src="${A(i)}">`).join('')}</div>`;
   } else if (kind === 'jujur') {
     Snd.sfx.good(); h = `<img src="${A(S.c)}" style="height:200px"><h2 style="color:#6fdc8c">PULANG TANPA MENUNDUK</h2><p>Kamu menyerahkan diri dan membuka semuanya. Hukumanmu diringankan, hartamu dikembalikan ke negara. Keluargamu kini hidup sederhana.</p>`;
+  } else if (tumbang) {
+    Snd.sfx.bad(); h = `<img src="${A(S.c)}" style="height:200px"><h2 style="color:#ff8b3e">${kind === 'makzul' ? 'DIMAKZULKAN' : 'KALAH PEMILU'}</h2><p>${kind === 'makzul' ? 'DPR mengusulkan, MPR mengetuk palu. Kamu keluar Istana lewat pintu samping.' : `Rakyat memilih yang lain (${S.teksKalah}). Penggantimu mulai membuka-buka arsip.`}</p>`;
   } else if (kind === 'krisis') {
     Snd.news(); h = `<img class="scene" src="${SC('k_pasar')}"><h2 style="color:#ff4b3e">KRISIS TERULANG</h2><p>Ekonomi ambruk. Antrean sembako kembali. Keluargamu kabur dengan jet, tapi rakyat tidak bisa ke mana-mana.</p>`;
   } else {
     Snd.sfx.good(); rain('gepokan', 30);
     const bersih = S.gelap === 0 && !Object.keys(S.biz).some(k => ['gudang', 'logging', 'tambang', 'server'].includes(k)) && harta < 40;
-    const title = bersih ? 'PEJABAT SEDERHANA' : S.foya > 150 ? 'SULTAN TAK TERSENTUH' : S.foya > 60 ? 'LICIN SEPERTI BELUT' : 'AMAN TAPI PAS-PASAN';
-    h = `<img src="${A(S.c)}" style="height:200px"><h2 style="color:#ffc93c">${title}</h2><p>5 tahun selesai tanpa rompi oranye. ${S.eko < 40 ? 'Sayang, negeri ini babak belur.' : 'Negeri masih berdiri.'}</p>`;
+    const title = bersih ? 'PEJABAT SEDERHANA' : S.foya > 800 ? 'SULTAN TAK TERSENTUH' : S.foya > 200 ? 'LICIN SEPERTI BELUT' : S.citra > 70 ? 'PRESIDEN DICINTAI' : 'AMAN TAPI PAS-PASAN';
+    h = `<img src="${A(S.c)}" style="height:200px"><h2 style="color:#ffc93c">${title}</h2><p>${S.periode * 5} tahun memimpin tanpa rompi oranye. ${S.eko < 40 ? 'Sayang, negeri ini babak belur.' : 'Negeri masih berdiri.'}</p>`;
   }
-  h += `<div class="score"><div><span>Jabatan akhir</span><span>${jab().n}</span></div><div><span>Bertahan</span><span>${S.turn}/${TURNS} TW</span></div>
+  h += `<div class="score"><div><span>Periode</span><span>${S.periode}</span></div><div><span>Bertahan</span><span>${S.turn} TW</span></div>
+    <div><span>Proyek selesai</span><span>${S.selesai}</span></div>
     <div><span>Harta ${lost || kind === 'jujur' ? '(disita)' : ''}</span><span>${rp(harta)}</span></div><div><span>Foya-foya</span><span>${rp(S.foya)}</span></div>
     <div style="color:#ffc93c"><span>SKOR</span><span>${score.toLocaleString('id-ID')}</span></div></div>
     <div class="endbtn"><button class="btn big" data-a="epilog">EPILOG</button><button class="btn big gold" data-a="ulang">MAIN LAGI</button></div>`;
@@ -374,13 +372,13 @@ function setup() {
   $('#nama').placeholder = CHARS.find(c => c.id === sel).def;
 }
 function startGame() {
-  S.rel ||= {}; S.flags ||= {}; S.queue ||= []; S.pending ||= []; S.jurnal ||= [];
+  Object.assign(S, { ...negaraBaru(), ...S }); S.rel ||= {}; S.flags ||= {}; S.queue ||= []; S.pending ||= []; S.jurnal ||= [];
   Story.reset(); show('game'); Snd.play(); tab = 'kantor'; kota = null; render(); $('#view').scrollTop = 0;
 }
 function help() {
-  modal(`<h2>MISI RAHASIA</h2><img src="${A('brankas')}"><p>Kumpulkan uang &amp; bahagiakan keluarga selama 5 tahun (${TURNS} triwulan).</p>
-    <p class="hint" style="text-align:left;margin-top:8px">• KPK atau SOROTAN mencapai 100 = penjara, aset disita.<br>• Cuci uang gelap lewat perusahaan cangkang.<br>• Harta mencolok melebihi penghasilan resmi = dicurigai.<br>• Tegur unggahan keluarga sebelum viral.<br>• Jangan biarkan EKONOMI habis: ingat 1998.</p>
-    <button class="btn gold" data-a="close">SIAP, LAKSANAKAN</button>`);
+  modal(`<h2>SELAMAT, BAPAK/IBU PRESIDEN</h2><img src="${A('g_istana')}"><p>Pimpin negara, urus APBN, dan diam-diam perkaya keluarga.</p>
+    <p class="hint" style="text-align:left;margin-top:8px">• NEGARA: pajak, APBN, proyek rakyat (jujur atau mark-up).<br>• DPR/MPR: rangkul partai, sahkan UU, rancang ulang UUD.<br>• MEDSOS: blokir, buzzer, klarifikasi, atau alihkan isu.<br>• KPK/SOROTAN 100 = penjara. Citra hancur + partai memusuhi = dimakzulkan.<br>• Jangan biarkan EKONOMI habis: ingat 1998.</p>
+    <button class="btn gold" data-a="close">SIAP MEMIMPIN</button>`);
 }
 act.epilog = () => { Snd.sfx.klik(); epilog(window.lastEnd); };
 act.ulang = () => { Snd.sfx.klik(); setup(); };
