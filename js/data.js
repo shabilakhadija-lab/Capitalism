@@ -80,38 +80,38 @@ const WHO = [
   { id: 'putri', n: 'Putri', img: 'f_putri' }, { id: 'putra', n: 'Putra', img: 'f_putra' },
 ];
 const POSTS = {
-  ibu: [['emas', 'Arisan sama jeng-jeng, bawa oleh-oleh kecil ✨'], ['belanja', 'Belanja tipis-tipis buat pengajian']],
-  pasangan: [['belanja', 'Me time di butik Paris. Suami terbaik!'], ['jam', 'Anniversary gift. Makasih, sayang!'], ['pesawat', 'First class itu beda ya, bestie']],
-  putri: [['cabrio', 'POV: hadiah ulang tahun ke-17 #sultan'], ['gepokan', 'Unboxing uang jajan minggu ini hehe'], ['hotel', 'Staycation suite, papa yang bayar']],
-  putra: [['sport', 'Mobil baru aku!! Ngebut dulu'], ['moge', 'Geber moge dikawal voorijder'], ['pesawat', 'Aku naik jet pribadi lho gaes']],
+  ibu: [['emas', 'Arisan bersama teman-teman. Membawa sedikit buah tangan. ✨'], ['belanja', 'Belanja beberapa keperluan untuk acara pengajian']],
+  pasangan: [['belanja', 'Memanjakan diri di butik Paris. Terima kasih, suamiku!'], ['jam', 'Hadiah ulang tahun pernikahan. Terima kasih, Sayang!'], ['pesawat', 'Perjalanan kelas satu memang nyaman sekali!']],
+  putri: [['cabrio', 'Hadiah ulang tahunku yang ke-17. #Sultan'], ['gepokan', 'Membuka amplop uang jajan minggu ini. Hehe.'], ['hotel', 'Menginap di kamar suite. Papa yang traktir.']],
+  putra: [['sport', 'Mobil baruku! Saatnya jalan-jalan.'], ['moge', 'Keliling kota dengan motor besar, dikawal petugas.'], ['pesawat', 'Aku naik pesawat pribadi, teman-teman!']],
 };
 
 const MINTA = [
-  { w: 'putra', a: 'sport', t: 'Pa/Ma, teman-temanku sudah punya mobil sport...', c: 13 },
-  { w: 'pasangan', a: 'belanja', t: 'Tas limited edition cuma dijual bulan ini lho.', c: 3 },
-  { w: 'putri', a: 'tiket', t: 'Mau nonton konser di luar negeri, kelas VVIP ya!', c: 2 },
-  { w: 'ibu', a: 'paspor', t: 'Ibu pingin umrah plus jalan-jalan sekampung.', c: 5 },
-  { w: 'pasangan', a: 'rumah_villa', t: 'Kita butuh villa buat healing tiap weekend.', c: 34 },
+  { w: 'putra', a: 'sport', t: 'Pa/Ma, teman-temanku sudah punya mobil sport. Aku juga ingin.', c: 13 },
+  { w: 'pasangan', a: 'belanja', t: 'Tas edisi terbatas ini hanya dijual sampai akhir bulan.', c: 3 },
+  { w: 'putri', a: 'tiket', t: 'Aku ingin menonton konser di luar negeri. Tiketnya yang VVIP, ya!', c: 2 },
+  { w: 'ibu', a: 'paspor', t: 'Ibu ingin umrah sekaligus mengajak rombongan jalan-jalan.', c: 5 },
+  { w: 'pasangan', a: 'rumah_villa', t: 'Kita perlu vila untuk berlibur setiap akhir pekan.', c: 34 },
 ];
 
 /* Kejadian acak. o = pilihan: [label, keterangan, efek] */
 const EVENTS = [
-  { n: 'KONTRAKTOR DATANG', img: 'koper', t: 'Kontraktor meninggalkan koper di ruang kerjamu. "Cuma oleh-oleh, Pak/Bu."', o: [
-    ['Ambil kopernya', '+10 M gelap, KPK +10', { gelap: 10, heat: 10 }], ['Tolak & foto', 'Citra +8', { citra: 8 }]] },
-  { n: 'WARTAWAN NGOTOT', img: 'mik', t: '"Dari mana uang mobil mewah keluarga Anda?"', o: [
-    ['Jawab santai: warisan', 'Sorotan naik kalau asetmu mencolok', { warisan: 1 }], ['Pasang iklan di medianya', '-3 M bersih, sorotan -10', { bersih: -3, sorot: -10 }], ['No comment', 'Sorotan +8', { sorot: 8 }]] },
-  { n: 'AUDIT BPK', img: 'berkas', t: 'Auditor datang memeriksa laporan proyek.', o: [
-    ['Buka semua buku', 'KPK naik sesuai dosamu, citra +4', { audit: 1, citra: 4 }], ['"Berkasnya kebanjiran"', 'KPK +7, sorotan +9', { heat: 7, sorot: 9 }], ['Jamu di hotel bintang 5', '-4 M bersih, 50% aman, 50% heboh', { bersih: -4, judi: 1 }]] },
-  { n: 'FLASHDISK MISTERIUS', img: 'flashdisk', t: 'Mantan staf mengancam membocorkan data keuanganmu.', o: [
-    ['Bayar biar diam', '-7 M gelap, KPK +3', { gelap: -7, heat: 3, perluGelap: 7 }], ['Gertak balik', '50% aman, 50% data bocor', { judi: 1 }], ['Akui kesalahan kecil', 'Sorotan +10, KPK -6', { sorot: 10, heat: -6 }]] },
-  { n: 'BANJIR BANDANG', img: 'demo_rusuh', scene: 'rusuh', t: 'Warga mengungsi. Kamera sudah siap.', o: [
-    ['Turun & bantu sungguhan', '-4 M, citra +14, ekonomi +5', { bersih: -4, citra: 14, eko: 5 }], ['Foto bantuan berlogo wajahmu', 'Citra +3, sorotan +7', { citra: 3, sorot: 7 }], ['"Sunat" dana bantuan', '+6 M gelap, sorotan +16, KPK +12', { gelap: 6, sorot: 16, heat: 12, eko: -5 }]] },
-  { n: 'ADIK IPAR MINTA PROYEK', img: 'legalitas', t: '"Masa keluarga sendiri nggak dikasih tender?"', o: [
-    ['Kasih saja', '+5 M gelap, keluarga +8, sorotan +8', { gelap: 5, kel: 8, sorot: 8, eko: -3 }], ['Tolak halus', 'Keluarga -8, citra +4', { kel: -8, citra: 4 }]] },
-  { n: 'TETANGGA KENA OTT', img: 'borgol', t: 'Pejabat sebelah diborgol KPK. Namamu ada di buku tamunya.', o: [
-    ['Tiarap: stop bisnis ilegal', 'Semua usaha ilegal dimatikan, KPK -8', { tiarap: 1, heat: -8 }], ['Santai saja', 'KPK +9', { heat: 9 }]] },
-  { n: 'PENGHARGAAN', img: 'lencana', t: 'Kamu dinominasikan "Pejabat Teladan". Ada biaya "administrasi".', o: [
-    ['Beli penghargaannya', '-3 M, citra +12, sorotan +3', { bersih: -3, citra: 12, sorot: 3 }], ['Abaikan', 'Tidak ada apa-apa', {}]] },
+  { n: 'KONTRAKTOR DATANG', img: 'koper', t: 'Seorang kontraktor meninggalkan koper di ruang kerjamu. "Ini hanya tanda terima kasih, Pak/Bu."', o: [
+    ['Ambil kopernya', '+10 M gelap, KPK +10', { gelap: 10, heat: 10 }], ['Tolak dan dokumentasikan pemberian itu', 'Citra +8', { citra: 8 }]] },
+  { n: 'WARTAWAN TERUS MENDESAK', img: 'mik', t: '"Dari mana keluarga Anda mendapatkan uang untuk membeli mobil mewah itu?"', o: [
+    ['Jawab santai: warisan', 'Sorotan naik kalau asetmu mencolok', { warisan: 1 }], ['Pasang iklan di media tersebut', '-3 M bersih, sorotan -10', { bersih: -3, sorot: -10 }], ['Tidak memberikan komentar', 'Sorotan +8', { sorot: 8 }]] },
+  { n: 'AUDIT BPK', img: 'berkas', t: 'Auditor datang untuk memeriksa laporan keuangan proyek.', o: [
+    ['Buka semua buku', 'KPK naik sesuai dosamu, citra +4', { audit: 1, citra: 4 }], ['"Berkasnya rusak terkena banjir."', 'KPK +7, sorotan +9', { heat: 7, sorot: 9 }], ['Ajak auditor makan di hotel mewah', '-4 M bersih, 50% aman, 50% heboh', { bersih: -4, judi: 1 }]] },
+  { n: 'FLASHDISK MISTERIUS', img: 'flashdisk', t: 'Mantan pegawai mengancam akan membocorkan catatan keuanganmu.', o: [
+    ['Bayar agar ia tidak membocorkan data', '-7 M gelap, KPK +3', { gelap: -7, heat: 3, perluGelap: 7 }], ['Ancaman balik', '50% aman, 50% data bocor', { judi: 1 }], ['Akui sebagian kesalahan', 'Sorotan +10, KPK -6', { sorot: 10, heat: -6 }]] },
+  { n: 'BANJIR BANDANG', img: 'demo_rusuh', scene: 'rusuh', t: 'Warga mulai mengungsi. Sejumlah wartawan sudah berada di lokasi.', o: [
+    ['Datang langsung dan bantu warga', '-4 M, citra +14, ekonomi +5', { bersih: -4, citra: 14, eko: 5 }], ['Kirim bantuan dengan memasang foto dan namamu pada kemasan', 'Citra +3, sorotan +7', { citra: 3, sorot: 7 }], ['Potong sebagian dana bantuan', '+6 M gelap, sorotan +16, KPK +12', { gelap: 6, sorot: 16, heat: 12, eko: -5 }]] },
+  { n: 'ADIK IPAR MINTA PROYEK', img: 'legalitas', t: '"Masa keluarga sendiri tidak diberi kesempatan mendapat proyek?"', o: [
+    ['Berikan proyek itu', '+5 M gelap, keluarga +8, sorotan +8', { gelap: 5, kel: 8, sorot: 8, eko: -3 }], ['Tolak dengan baik-baik', 'Keluarga -8, citra +4', { kel: -8, citra: 4 }]] },
+  { n: 'TETANGGA KENA OTT', img: 'borgol', t: 'Seorang pejabat yang berkantor di dekatmu ditangkap KPK. Namamu tercatat dalam buku tamu kantornya.', o: [
+    ['Hentikan semua kegiatan usaha ilegal', 'Semua usaha ilegal dimatikan, KPK -8', { tiarap: 1, heat: -8 }], ['Santai saja', 'KPK +9', { heat: 9 }]] },
+  { n: 'PENGHARGAAN', img: 'lencana', t: 'Namamu masuk nominasi "Pejabat Teladan". Namun, panitia meminta biaya administrasi.', o: [
+    ['Bayar untuk mendapatkan penghargaan itu', '-3 M, citra +12, sorotan +3', { bersih: -3, citra: 12, sorot: 3 }], ['Abaikan', 'Tidak ada apa-apa', {}]] },
 ];
-const DEMO = { n: 'DEMO BESAR', scene: 'demo', t: 'Massa mengepung kantor. "SUARA RAKYAT!"', o: [
-  ['Temui massa & dengarkan', 'Citra +10, sorotan -6, ekonomi +3', { citra: 10, sorot: -6, eko: 3 }], ['Kabur lewat pintu belakang', 'Citra -10, sorotan +10', { citra: -10, sorot: 10 }], ['Gelontorkan bansos', '-6 M bersih, citra +12', { bersih: -6, citra: 12 }]] };
+const DEMO = { n: 'DEMO BESAR', scene: 'demo', t: 'Massa berkumpul di depan kantor sambil meneriakkan, "SUARA RAKYAT!"', o: [
+  ['Temui dan dengarkan tuntutan massa', 'Citra +10, sorotan -6, ekonomi +3', { citra: 10, sorot: -6, eko: 3 }], ['Keluar melalui pintu belakang', 'Citra -10, sorotan +10', { citra: -10, sorot: 10 }], ['Salurkan bantuan sosial', '-6 M bersih, citra +12', { bersih: -6, citra: 12 }]] };

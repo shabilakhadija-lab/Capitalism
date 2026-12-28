@@ -85,15 +85,15 @@ function sidang(judul, h, sesudah) {
 /* ---------- medsos ---------- */
 const AKUN = ['@warga_bersuara', '@emak_melek', '@bang_kritis', '@mahasiswa_ngopi', '@netizen62', '@pakde_sambat', '@anak_senja', '@info_cegatan'];
 const ISU = {
-  pajak: ['#PajakMencekik', 'Gaji numpang lewat, pajak menetap.'], bbm: ['#BBMMahal', 'Antre bensin sambil ngitung cicilan.'],
-  harta: ['#HartaPresiden', 'Utas 40 bagian: dari mana istana kedua itu?'], mewah: ['#KeluargaSultan', 'Anak pejabat pamer, rakyat makan mi.'],
-  utang: ['#UtangNegara', 'Bayi baru lahir sudah punya utang.'], proyek: ['#ProyekMangkrak', 'Tiang pancang jadi jemuran warga.'],
-  korup: ['#BocorAnggaran', 'Aspalnya tipis, rekeningnya tebal.'], uud: ['#JagaKonstitusi', 'UUD bukan draf skripsi, jangan direvisi seenaknya.'],
-  bungkam: ['#Dibungkam', 'Postinganku hilang. Kalian lihat ini sebelum hilang juga.'], ambruk: ['#ProyekAmbruk', 'Baru diresmikan, sudah jadi puing.'],
-  dollar: ['#RupiahAnjlok', 'Orang tua bilang ini mirip 98.'],
-  puji: ['#KerjaNyata', 'Jujur, jalannya sekarang mulus banget.'], didik: ['#SekolahBaru', 'Adikku akhirnya tidak belajar di kandang.'],
-  diplomasi: ['#PresidenDiForumDunia', 'Pidatonya keren, batiknya juga.'],
-  artis: ['#ArtisCerai', 'Sidang perdana digelar, netizen begadang.'], kucing: ['#KucingIstana', 'Kucing oren masuk konferensi pers.'], bola: ['#Timnas', 'Gol menit 90! Negara libur batin.'],
+  pajak: ['#PajakMencekik', 'Gaji cepat habis, tagihan pajak terus datang.'], bbm: ['#BBMMahal', 'Mengantre bensin sambil memikirkan cicilan.'],
+  harta: ['#HartaPresiden', 'Utas panjang mempertanyakan asal-usul istana kedua milik presiden.'], mewah: ['#KeluargaSultan', 'Anak pejabat memamerkan kemewahan, sementara rakyat berhemat untuk makan.'],
+  utang: ['#UtangNegara', 'Anak yang baru lahir sudah ikut menanggung utang negara.'], proyek: ['#ProyekMangkrak', 'Tiang proyek terbengkalai kini dipakai warga untuk menjemur pakaian.'],
+  korup: ['#BocorAnggaran', 'Jalan dibangun seadanya, tetapi keuntungan pejabat terus bertambah.'], uud: ['#JagaKonstitusi', 'UUD bukan naskah yang bisa diubah sesuka hati.'],
+  bungkam: ['#Dibungkam', 'Unggahanku dihapus. Tolong baca sebelum unggahan ini ikut hilang.'], ambruk: ['#ProyekAmbruk', 'Baru saja diresmikan, bangunannya sudah roboh.'],
+  dollar: ['#RupiahAnjlok', 'Orang tua bilang keadaan sekarang mengingatkan mereka pada 1998.'],
+  puji: ['#KerjaNyata', 'Jalan di daerah kami sekarang sudah jauh lebih baik.'], didik: ['#SekolahBaru', 'Adikku akhirnya bisa belajar di ruang kelas yang layak.'],
+  diplomasi: ['#PresidenDiForumDunia', 'Pidatonya bagus. Batik yang dikenakan juga menarik.'],
+  artis: ['#ArtisCerai', 'Sidang pertama digelar. Warganet ramai membahasnya.'], kucing: ['#KucingIstana', 'Seekor kucing oren tiba-tiba masuk ke ruang konferensi pers.'], bola: ['#Timnas', 'Gol pada menit ke-90! Seluruh negeri ikut bergembira.'],
 };
 const POSITIF = ['puji', 'didik', 'diplomasi', 'kucing', 'bola'], RECEH = ['artis', 'kucing', 'bola'];
 function viral(isu, jt) {

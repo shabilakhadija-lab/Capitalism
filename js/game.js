@@ -214,8 +214,8 @@ function endTurn() {
     rep.map(([i, t]) => `<div class="card"><img src="${A(i)}"><div class="c d">${t}</div></div>`).join('') +
     `<button class="btn gold" data-a="close">LANJUT</button>`, () => Story.run(evt ? () => event(evt) : null));
 }
-const PERIKSA = { n: 'SURAT PANGGILAN KPK', img: 'garis_polisi', t: 'Penyelidik mulai bertanya-tanya soal kekayaanmu.', o: [
-  ['Sewa tim hukum terbaik', '-8 M, KPK -18', { bersih: -8, heat: -18 }], ['Mangkir: "sedang sakit"', 'KPK +10, sorotan +8', { heat: 10, sorot: 8 }], ['Datang & berkelit', '50% aman, 50% gawat', { judi: 1 }]] };
+const PERIKSA = { n: 'SURAT PANGGILAN KPK', img: 'garis_polisi', t: 'Penyelidik mulai mengusut asal-usul kekayaanmu.', o: [
+  ['Sewa tim pengacara terbaik', '-8 M, KPK -18', { bersih: -8, heat: -18 }], ['Tidak hadir dengan alasan sedang sakit', 'KPK +10, sorotan +8', { heat: 10, sorot: 8 }], ['Datang dan menghindari pertanyaan', '50% aman, 50% gawat', { judi: 1 }]] };
 
 function event(e) {
   Snd.sfx.klik();

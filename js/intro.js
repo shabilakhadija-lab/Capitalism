@@ -1,11 +1,11 @@
 /* Intro sinematik Krismon 98 -> Indonesia 2030 */
 const Intro = (() => {
   const SHOTS = [
-    ['k_cetak', 'JULI 1997. Rupiah mulai terjun bebas. Para pejabat panik.'],
-    ['k_bank', 'NOVEMBER 1997. Belasan bank ditutup. Nasabah berebut menarik uang.'],
-    ['k_pasar', 'AWAL 1998. Harga sembako meroket. Beras dan minyak diburu.'],
-    ['k_stasiun', '1998. Dolar sempat menembus Rp16.000. PHK di mana-mana.'],
-    ['k_reformasi', 'MEI 1998. Mahasiswa dan rakyat turun ke jalan. Lawan KKN!'],
+    ['k_cetak', 'JULI 1997. Nilai rupiah mulai merosot tajam. Pemerintah berada dalam tekanan.'],
+    ['k_bank', 'NOVEMBER 1997. Belasan bank ditutup. Nasabah berbondong-bondong menarik simpanan mereka.'],
+    ['k_pasar', 'AWAL 1998. Harga kebutuhan pokok melonjak. Warga kesulitan mendapatkan beras dan minyak goreng.'],
+    ['k_stasiun', '1998. Nilai dolar sempat menembus Rp16.000. Banyak perusahaan melakukan PHK.'],
+    ['k_reformasi', 'MEI 1998. Mahasiswa dan rakyat turun ke jalan. Tuntut pemberantasan KKN!'],
     ['rusuh', '21 MEI 1998. Presiden mundur. Era Reformasi dimulai.'],
   ];
   let token = 0, done;
@@ -31,7 +31,7 @@ const Intro = (() => {
     img.className = ''; cap.textContent = ''; $('#iTicker').style.display = 'none';
     Snd.stop(); await wait(700); if (my !== token) return;
     Snd.sfx.bad(); const w = document.createElement('div'); w.className = 'warn'; big.appendChild(w);
-    await type(w, 'JANGAN SAMPAI KRISIS INI TERULANG KEMBALI', my, 75);
+    await type(w, 'JANGAN BIARKAN KRISIS INI TERULANG', my, 75);
     await wait(2600); if (my !== token) return;
     big.innerHTML = ''; await wait(500); if (my !== token) return;
     Snd.sfx.good(); Snd.play();
